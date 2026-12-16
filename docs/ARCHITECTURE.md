@@ -1,0 +1,27 @@
+# Architecture de Jarvis
+
+> Architecture **cible** : elle sera construite phase par phase (voir [FEUILLE_DE_ROUTE.md](FEUILLE_DE_ROUTE.md)).
+
+## Principes
+1. **Tout tourne sur le PC.** Le modèle est servi par Ollama sur `localhost:11434`. Jarvis n'ouvre aucun port.
+2. **Un outil = un fichier.** Chaque outil (`jarvis/tools/*.py`) se teste seul, sans réseau.
+3. **Le modèle propose, le code dispose.** Le modèle choisit un outil ; le code valide les paramètres,
+   vérifie le niveau de risque, demande confirmation si besoin, puis exécute.
+4. **L'interface est séparée de la logique.** L'orbe ne fait qu'afficher ; la machine à états
+   (`ui/state.py`) et l'agent (`core/agent.py`) se testent sans fenêtre.
+
+## Les modules
+
+| Dossier | Rôle |
+|---|---|
+| `jarvis/__main__.py` | Point d'entrée : `python -m jarvis chat \| orbe \| briefing \| doctor` |
+| `jarvis/config.py` | Lit `config.yaml` et `.env`, applique le profil `leger` ou `performant` |
+| `jarvis/core/llm.py` | Client Ollama : chat, streaming, appels d'outils, `keep_alive` |
+| `jarvis/core/agent.py` | Boucle question → outils → réponse |
+| `jarvis/core/registry.py` | Catalogue des outils (nom, description, schéma, niveau de risque) |
+| `jarvis/core/confirm.py` | Demande de confirmation avant une action qui modifie quelque chose |
+| `jarvis/core/prompts.py` | Prompt système (personnalité, règles de sécurité) |
+| `jarvis/core/memory.py` | SQLite : conversations, faits retenus, notes, tâches, rappels |
+| `jarvis/tools/` | Les outils (système, applis, fichiers, notes, rappels, presse-papiers, météo, actu, mails) |
+| `jarvis/ui/` | Orbe (pywebview + HTML/CSS/JS), raccourcis globaux, icône de notification |
+| `jarvis/voice/` | Reconnaissance (faster-whisper) et synthèse vocale (Piper), phase 6 |
