@@ -41,3 +41,27 @@ flowchart LR
     T --> NET[(Internet : météo,<br/>RSS, Gmail IMAP)]
     A <--> M[(SQLite<br/>mémoire, notes,<br/>rappels)]
 ```
+
+## Parcours d'une demande
+
+Exemple : « Mets les fichiers .tmp de Téléchargements à la corbeille ».
+
+```mermaid
+sequenceDiagram
+    actor Moi
+    participant Agent
+    participant Ollama
+    participant Registre
+    participant Fichiers as tools/files.py
+    Moi->>Agent: « Mets les .tmp à la corbeille »
+    Agent->>Ollama: message + liste des outils
+    Ollama-->>Agent: appel files.corbeille(dossier="Téléchargements", motif="*.tmp")
+    Agent->>Registre: valider paramètres + niveau de risque
+    Registre-->>Agent: risque = modification, dossier autorisé
+    Agent->>Moi: « 3 fichiers vont aller à la corbeille : … Confirmer ? »
+    Moi->>Agent: oui
+    Agent->>Fichiers: exécuter (send2trash)
+    Fichiers-->>Agent: 3 fichiers envoyés à la corbeille
+    Agent->>Ollama: résultat de l'outil
+    Ollama-->>Moi: « C'est fait, 3 fichiers sont dans la corbeille. »
+```
