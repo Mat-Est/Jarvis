@@ -25,3 +25,19 @@
 | `jarvis/tools/` | Les outils (système, applis, fichiers, notes, rappels, presse-papiers, météo, actu, mails) |
 | `jarvis/ui/` | Orbe (pywebview + HTML/CSS/JS), raccourcis globaux, icône de notification |
 | `jarvis/voice/` | Reconnaissance (faster-whisper) et synthèse vocale (Piper), phase 6 |
+
+## Vue d'ensemble
+
+```mermaid
+flowchart LR
+    U([Moi]) -->|texte / voix| UI[Orbe<br/>pywebview]
+    UI --> A[Agent<br/>core/agent.py]
+    A <-->|chat + outils| L[Ollama<br/>localhost:11434]
+    A --> R[Registre d'outils]
+    R --> C{Risque ?}
+    C -->|lecture| T[Outils]
+    C -->|modification| K[Confirmation<br/>« oui » ?] --> T
+    T --> PC[(PC : fichiers,<br/>applis, système)]
+    T --> NET[(Internet : météo,<br/>RSS, Gmail IMAP)]
+    A <--> M[(SQLite<br/>mémoire, notes,<br/>rappels)]
+```
