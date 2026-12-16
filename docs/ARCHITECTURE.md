@@ -65,3 +65,18 @@ sequenceDiagram
     Agent->>Ollama: résultat de l'outil
     Ollama-->>Moi: « C'est fait, 3 fichiers sont dans la corbeille. »
 ```
+
+## Données stockées
+
+| Donnée | Où | Remarque |
+|---|---|---|
+| Réglages | `config.yaml` | Non suivi par Git ; modèle fourni : `config.example.yaml` |
+| Secrets (mot de passe d'application Gmail…) | `.env` | Non suivi par Git ; modèle fourni : `.env.example` |
+| Conversations, faits retenus, notes, tâches, rappels | Fichier SQLite local | Module standard `sqlite3`, aucun serveur |
+| Journaux | `logs/` avec rotation | Jamais de secret ni de mail complet |
+| Cache actu / météo | Mémoire vive | Quelques minutes, pour éviter de recharger les flux |
+
+## Gestion de la VRAM
+Quand Jarvis passe à l'état **éteint**, il demande à Ollama de décharger le modèle
+(`keep_alive: 0`). La VRAM est alors libérée pour les jeux. Au réveil, le modèle est rechargé
+(quelques secondes).
