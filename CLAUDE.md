@@ -19,6 +19,10 @@ Double objectif : outil du quotidien **et** projet portfolio GitHub (commits lis
 - **Une phase à la fois** ; à la fin : `ruff check .` + `pytest` verts, démo, résumé ≤ 5 lignes,
   puis **attendre le feu vert de Mateo**.
 
+## Documentation
+Index : `docs/README.md` (architecture, outils, sécurité, personnalisation, dépannage, décisions…).
+Tenir ces fichiers à jour quand le code change ; ajouter chaque bug résolu à `docs/DEPANNAGE.md`.
+
 ## Conventions Git
 - Dépôt GitHub `Jarvis` (privé) sur le compte **Mat-Est**.
 - Identité des commits : `user.name "Mat-Est"`, `user.email "163597016+Mat-Est@users.noreply.github.com"`
