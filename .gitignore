@@ -1,0 +1,29 @@
+# Secrets : ne jamais suivre ces fichiers
+.env
+config.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Données locales de Jarvis
+*.sqlite3
+*.db
+logs/
+*.log
+
+# Modèles vocaux téléchargés (phase 6)
+models/
+
+# Éditeurs et système
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
