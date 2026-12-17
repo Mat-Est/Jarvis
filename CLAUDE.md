@@ -12,7 +12,8 @@ la météo (Open-Meteo) et fait des tâches de base sur le PC.
 Double objectif : outil du quotidien **et** projet portfolio GitHub (commits lisibles, tests, CI, README).
 
 ## État d'avancement
-- Phase en cours : **0 — cadrage** (aucun code). Voir `docs/JOURNAL.md`.
+- Phase en cours : **1 — socle et Ollama** (branche `phase-1-socle`). Voir `docs/JOURNAL.md`.
+  Reste à faire **sur le PC** : `ollama pull`, `python -m jarvis bench`, remplir `docs/MODELES.md`.
 - Phases : 0 cadrage → 1 socle + Ollama (v0.1.0) → 2 agent + outils PC (v0.2.0) → 3 mails (v0.3.0)
   → 4 actualité + briefing (v0.4.0) → 5 orbe + F8/F9 (v0.5.0) → 6 voix, optionnelle (v0.6.0)
   → 7 finitions + portfolio (v1.0.0).
@@ -60,7 +61,10 @@ Tenir ces fichiers à jour quand le code change ; ajouter chaque bug résolu à 
 
 ## Commandes utiles (à compléter au fil des phases)
 ```bash
+python -m venv .venv && .venv\Scripts\activate && pip install -r requirements-dev.txt
 python -m jarvis chat       # discussion en terminal (phase 1)
+python -m jarvis bench      # vitesse du modèle et part en VRAM (phase 1)
+python -m jarvis decharger  # retirer le modèle de la VRAM (phase 1)
 python -m jarvis orbe       # orbe + raccourcis (phase 5)
 python -m jarvis briefing   # briefing du matin (phase 4)
 python -m jarvis doctor     # diagnostic (phase 7)
