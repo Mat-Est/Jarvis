@@ -1,0 +1,26 @@
+# Configuration de Jarvis : copier ce fichier en config.yaml puis l'adapter.
+# config.yaml n'est pas suivi par Git. Les secrets vont dans .env, jamais ici.
+
+# Profil actif : leger ou performant
+profil: performant
+
+ollama:
+  # Ollama doit rester sur la machine : seules les adresses locales sont acceptées.
+  hote: http://localhost:11434
+  # Durée pendant laquelle le modèle reste en VRAM après une réponse (ex. 30m, 1h).
+  # Quand Jarvis est éteint, le modèle est déchargé tout de suite.
+  keep_alive: 30m
+
+profils:
+  leger:
+    modele: qwen3:4b
+    contexte: 4096        # nombre de tokens de contexte (mémoire de la conversation)
+    reflexion: false      # mode « réflexion » : true, false, ou null si le modèle ne le gère pas
+    voix: false
+    animations: simplifiees
+  performant:
+    modele: qwen3:8b
+    contexte: 8192
+    reflexion: false
+    voix: true
+    animations: completes

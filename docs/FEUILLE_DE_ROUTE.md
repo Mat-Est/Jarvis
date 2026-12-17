@@ -2,9 +2,9 @@
 
 - [x] **Phase 0 : cadrage**, documentation de conception
 - [ ] **Phase 1 : socle et Ollama** → `v0.1.0`
-  - [ ] squelette du dépôt, ruff, pytest, CI Windows
+  - [x] squelette du dépôt, ruff, pytest, CI Windows
   - [ ] choix et mesure du modèle sur la RTX 3070
-  - [ ] `python -m jarvis chat` en streaming
+  - [x] `python -m jarvis chat` en streaming
 - [ ] **Phase 2 : agent et outils PC** → `v0.2.0`
   - [ ] registre d'outils, niveaux de risque, confirmation
   - [ ] système, applis, fichiers, notes, rappels, presse-papiers, météo
