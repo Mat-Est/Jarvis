@@ -1,5 +1,6 @@
 from types import SimpleNamespace
 
+import httpx
 import ollama
 import pytest
 
@@ -53,3 +54,13 @@ def test_part_en_vram(config):
 
 def test_disponible(config):
     assert LLM(config, FauxOllama()).est_disponible() is True
+
+
+def test_ollama_injoignable_en_streaming(config):
+    """En streaming, la bibliothèque ollama laisse passer httpx.ConnectError."""
+    llm = LLM(config, FauxOllama(erreur=httpx.ConnectError("Connection refused")))
+    with pytest.raises(ErreurLLM, match="injoignable"):
+        list(llm.discuter([]))
+    with pytest.raises(ErreurLLM):
+        llm.decharger()
+    assert llm.est_disponible() is False
