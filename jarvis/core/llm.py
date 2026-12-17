@@ -3,11 +3,16 @@
 from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
 
+import httpx
 import ollama
 
 from jarvis.config import Config
 
 Message = Mapping[str, str]
+
+# En streaming, la bibliothèque ollama ne convertit pas toujours les erreurs réseau :
+# on attrape donc aussi les erreurs de transport de httpx (Ollama éteint, port fermé…).
+ERREURS_RESEAU = (ConnectionError, httpx.TransportError)
 
 
 class ErreurLLM(Exception):
@@ -79,7 +84,7 @@ class LLM:
                 )
         except ollama.ResponseError as erreur:
             raise ErreurLLM(f"Ollama a répondu une erreur : {erreur.error}") from erreur
-        except ConnectionError as erreur:
+        except ERREURS_RESEAU as erreur:
             raise ErreurLLM(
                 f"Ollama est injoignable sur {self.config.hote}. Est-il lancé ?"
             ) from erreur
@@ -88,14 +93,14 @@ class LLM:
         """Retire le modèle de la VRAM tout de suite (keep_alive = 0)."""
         try:
             self.client.generate(model=self.config.modele, keep_alive=0)
-        except (ollama.ResponseError, ConnectionError) as erreur:
+        except (ollama.ResponseError, *ERREURS_RESEAU) as erreur:
             raise ErreurLLM(f"Impossible de décharger le modèle : {erreur}") from erreur
 
     def modeles_charges(self) -> list[EtatModele]:
         """Liste les modèles actuellement chargés en mémoire par Ollama."""
         try:
             reponse = self.client.ps()
-        except ConnectionError as erreur:
+        except ERREURS_RESEAU as erreur:
             raise ErreurLLM(f"Ollama est injoignable sur {self.config.hote}.") from erreur
         return [
             EtatModele(
@@ -108,6 +113,6 @@ class LLM:
         """Vrai si Ollama répond."""
         try:
             self.client.list()
-        except (ConnectionError, ollama.ResponseError):
+        except (ollama.ResponseError, *ERREURS_RESEAU):
             return False
         return True
