@@ -12,7 +12,9 @@
 | Réponses très lentes | Le modèle déborde de la VRAM et passe en partie sur le CPU | `ollama ps` : regarder la colonne processeur ; passer au profil `leger` ou fermer les applis gourmandes en VRAM |
 | Le jeu rame après avoir utilisé Jarvis | Le modèle est resté en VRAM | Appuyer sur F9 (éteint = déchargement) ; vérifier avec `ollama ps` |
 | Le modèle n'appelle jamais les outils | Modèle sans support des outils | Choisir un modèle marqué « tools » sur ollama.com/library |
-| Réponse qui commence par une longue réflexion | Mode « réflexion » activé | `modele.reflexion: false` dans `config.yaml` |
+| Réponse qui commence par une longue réflexion | Mode « réflexion » activé | `reflexion: false` dans le profil de `config.yaml` |
+| Erreur « does not support thinking » | Le modèle n'a pas de mode réflexion (ex. `llama3.1`) | `reflexion: null` dans le profil |
+| `python -m jarvis chat` plantait avec `httpx.ConnectError` | Bug corrigé en phase 1 : en streaming, la bibliothèque `ollama` laisse passer l'erreur réseau de `httpx` | Corrigé : Jarvis affiche « Ollama est injoignable… » |
 
 ## Gmail (phase 3)
 
