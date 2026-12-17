@@ -19,7 +19,9 @@ def test_profil_invalide_refuse():
 
 
 def test_erreur_affichee_proprement(monkeypatch, capsys):
-    monkeypatch.setattr(point_entree.LLM, "decharger", lambda self: (_ for _ in ()).throw(
-        point_entree.ErreurLLM("Ollama est injoignable")))
+    def decharger_en_erreur(self):
+        raise point_entree.ErreurLLM("Ollama est injoignable")
+
+    monkeypatch.setattr(point_entree.LLM, "decharger", decharger_en_erreur)
     assert point_entree.main(["decharger"]) == 1
     assert "injoignable" in capsys.readouterr().err

@@ -2,7 +2,6 @@
 
 from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any
 
 import ollama
 
@@ -53,7 +52,7 @@ def _ns_en_s(valeur: int | None) -> float:
 class LLM:
     """Accès au modèle local via Ollama."""
 
-    def __init__(self, config: Config, client: Any | None = None) -> None:
+    def __init__(self, config: Config, client: ollama.Client | None = None) -> None:
         self.config = config
         self.client = client if client is not None else ollama.Client(host=config.hote)
 
@@ -99,8 +98,9 @@ class LLM:
         except ConnectionError as erreur:
             raise ErreurLLM(f"Ollama est injoignable sur {self.config.hote}.") from erreur
         return [
-            EtatModele(nom=m.model or m.name or "", taille_octets=m.size or 0,
-                       vram_octets=m.size_vram or 0)
+            EtatModele(
+                nom=m.model or m.name or "", taille_octets=m.size or 0, vram_octets=m.size_vram or 0
+            )
             for m in reponse.models
         ]
 

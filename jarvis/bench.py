@@ -54,7 +54,9 @@ def rapport(resultat: Resultat) -> str:
     if resultat.part_vram is not None:
         lignes.append(f"Part en VRAM      : {resultat.part_vram:.0%}")
         if resultat.part_vram < 1:
-            lignes.append("⚠️  Le modèle déborde de la VRAM : une partie tourne sur le CPU (plus lent).")
+            lignes.append(
+                "⚠️  Le modèle déborde de la VRAM : une partie tourne sur le CPU (plus lent)."
+            )
     return "\n".join(lignes)
 
 
