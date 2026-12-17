@@ -1,0 +1,24 @@
+[project]
+name = "jarvis"
+version = "0.1.0"
+description = "Assistant IA personnel, local et léger, pour Windows 11"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Mat-Est" }]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/F : erreurs de base, I : tri des imports, UP : syntaxe moderne,
+# B : bugs probables, SIM : simplifications, ANN : type hints obligatoires
+select = ["E", "F", "I", "UP", "B", "SIM", "ANN"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
